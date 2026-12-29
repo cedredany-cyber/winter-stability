@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite Daniel Kanaan’s paper for the theorem. For verification, also cite the Lean supplement v1.0.0 and report any changes."
+type: software
+title: "Sharp bounds for the angular defect of a pyramid with a prescribed number of sides — Lean supplement"
+authors:
+  - family-names: Kanaan
+    given-names: Daniel
+    orcid: "https://orcid.org/0009-0006-5641-1345"
+version: "1.0.0"
+abstract: "Lean 4.19.0 supplement to Hexagon 2612.11503v1. Daniel Kanaan directed the work. OpenAI’s ChatGPT and Codex developed the proofs, code and manuscript."
+repository-code: "https://github.com/cedredany-cyber/winter-stability"
+preferred-citation:
+  type: generic
+  title: "Sharp bounds for the angular defect of a pyramid with a prescribed number of sides"
+  authors:
+    - family-names: Kanaan
+      given-names: Daniel
+      orcid: "https://orcid.org/0009-0006-5641-1345"
+  year: 2026
+  url: "https://hexagonmath.org/2612.11503v1"
+  notes: "Hexagon 2612.11503v1, 29 December 2026. See page 10 for contributions and the SHA-256 digest of the Lean archive."
