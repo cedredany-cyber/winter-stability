@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WinterSharp.face_formula",
+    "WinterSharp.sharp",
+    "WinterSharp.approximate",
+    "WinterSharp.relative",
+    "WinterSharp.absolute"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,29 +1,35 @@
-# Sharp bounds for the angular defect of a pyramid with a prescribed number of sides
+# Sharp bounds for angular defect at fixed side count
 
-**Daniel Kanaan** · [ORCID 0009-0006-5641-1345](https://orcid.org/0009-0006-5641-1345) · [Français](README.fr.md)
+Lean 4.36.0 adaptation of Daniel Kanaan's [Hexagon 2612.11503v1](https://hexagonmath.org/2612.11503v1), Theorem 1 and Corollary 4. The article and the original [Lean 4.19.0 supplement](https://github.com/cedredany-cyber/winter-stability/releases/tag/v1.0.0) remain separate.
 
-How accurately does the height predict the angular defect at a pyramid’s apex? The apex projects to an interior point of the convex base. Let $h>0$ be the height, $r$ the distance from that point to the boundary, $A$ the area of the polar base with that point as origin and $T$ the full angle $2\pi$ minus the sum of the lateral face angles at the apex. Write $x=h/r$ and $S=\sqrt{1+x^2}$. Then
+Let the base be a bounded intersection of finitely many closed half-planes in the plane. The apex projects to the marked interior point, translated to the origin. Write $h>0$ for height, $r$ for distance from that point to the boundary, $A$ for the area of the polar about that point, and $T$ for $2\pi$ minus the sum of the apex angles in the lateral faces. Put $x=h/r$ and $S=\sqrt{1+x^2}$. The theorem gives
 
-$$\frac{2}{S(1+S)} < \frac{T}{Ah^2} < \frac{1}{\cosh^3(\operatorname{arsinh}(x)/3)}.$$
+$$
+\frac{2}{S(1+S)} < \frac{T}{Ah^2} < \frac{1}{\cosh^3(\operatorname{arsinh}(x)/3)}.
+$$
 
-For every fixed $x>0$ and every prescribed number of sides $n\ge 3$, the two bounds are the infimum and supremum. Each can be approached separately. Neither is attained.
+For every fixed $x>0$ and every fixed integer $n\geq 3$, the left side is the infimum and the right side is the supremum among bases with exactly $n$ geometric sides. Each endpoint can be approached separately. Repeating a half-plane does not change $n$, which counts supporting lines containing two distinct contact points.
 
-## Paper and citation
+## Formal statements
 
-Daniel Kanaan. *Sharp bounds for the angular defect of a pyramid with a prescribed number of sides*. [Hexagon 2612.11503v1](https://hexagonmath.org/2612.11503v1), 29 December 2026. [PDF](https://hexagonmath.org/pdf/2612.11503v1) · [Sources](https://hexagonmath.org/src/2612.11503v1/files) · [Citation](CITATION.cff).
+The standalone [Challenge](Challenge.lean) imports only Mathlib modules. Its five deliberate proof holes delimit the tasks in [comparator.json](comparator.json). The [Solution](Solution.lean) imports the ported proof modules and proves statements with the same names.
 
-Cite the paper for the result. For computational work, identify the Lean supplement v1.0.0, its [SHA-256 digest](SHA256SUMS.txt) and any modifications.
+| Statement in `WinterSharp` | Mathematical scope | Original proof references |
+| --- | --- | --- |
+| `face_formula` | Closed enumeration of vertices, supporting lines and the identity between face angles, parametric area of the apex normals and a polar integral | `AutoWinter.halfplanes`, `AutoWinter.Cycle.defect_eq`, `WinterLaw.Pyramid.angular_integral` |
+| `sharp` | Strict inequalities and greatest lower and least upper bounds at fixed side count and scale | `AutoWinter.input_eq`, `AutoWinter.optimal_inputs` |
+| `approximate` | Existence of separate approximations to both endpoints within any positive tolerance | `AutoWinter.both_limits` |
+| `relative` | $T/(Ah^2)\to1$ iff $h/r\to0$ for sequences of such polygons | `WinterLaw.Pyramid.relative_iff` |
+| `absolute` | If $h\to0$ and the diameters are uniformly bounded, then $Ah^2-T=O(h^4)$ iff $r$ eventually has a positive lower bound | `WinterLaw.Pyramid.absolute_iff` |
 
-## Lean proof archive
+The formal area uses Lebesgue measure in slope coordinates and the norm of the cross product of the partial derivatives. The vertex construction uses classical choice. The supplemental differential-geometric discussion, numerical illustrations and comparisons with other papers are outside the selected statements.
 
-Download [**Kanaan-Winter-Stabilite-Lean-v1.zip**](https://github.com/cedredany-cyber/winter-stability/releases/download/v1.0.0/Kanaan-Winter-Stabilite-Lean-v1.zip) from [release v1.0.0](https://github.com/cedredany-cyber/winter-stability/releases/tag/v1.0.0). GitHub’s automatic source archives contain only this guide and its metadata. Compare the named ZIP with the digest on page 10 of the paper. Follow the [verification instructions](REPRODUCIBILITY.md) with Lean and Mathlib 4.19.0. You can also reconstruct the archive from the Hexagon sources.
+## Reproduction
 
-Start with `AutoWinter.optimal_inputs` and `AutoWinter.both_limits` in `Preuves/Angles/FaceOptimal.lean`. The recorded run compiled 53 proof modules and checked axiom dependencies for 165 named results.
+The project pins Lean and Mathlib v4.36.0. With the required dependencies available, run `lake build Challenge Solution`. The output for `Solution` includes the axiom dependencies of the five target declarations. A successful build alone does not establish a successful Comparator or Palomar verification.
 
-## Contributions and terms
+The original supplement's SHA-256 is `0f346feebf3accd8f97a81575169f6b979df2e3fbf35ec465c6b28956f6c77fc`. This adaptation changes the module structure, adjusts proofs to the current Mathlib API and adds the statement and implementation modules. Daniel Kanaan directed the original project. OpenAI's ChatGPT and Codex developed the proofs, verification scripts and manuscript under his direction and prepared this adaptation.
 
-Daniel Kanaan directed the work. He asked how the shape of the base affects the approximation, required sharp bounds at fixed side count and requested a proof from half-planes to face angles. Under his direction, OpenAI’s ChatGPT and Codex developed the mathematical arguments, wrote the Lean proofs and verification scripts, ran the checks, searched the literature and prepared the manuscript. These checks were part of the same research process. No independent review is claimed.
+## Licence for the port
 
-The Hexagon deposit carries [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/). This guide grants no additional licence to the paper or proofs. Lean and Mathlib retain their own terms.
-
-[Earlier work on convex polytopes](https://github.com/cedredany-cyber/winter-polytopes) · [Spatial rigidity](https://github.com/cedredany-cyber/spatial-rigidity-v4) · [All preprints](https://hexagonmath.org/users/user_a40399c6-9101-4e17-8327-a3421d6d1769)
+© 2026 Daniel Kanaan. His original contributions to the source code and documentation of this port on the `palomar` branch are licensed under [CC BY-NC-SA 4.0](LICENSE). Credit Daniel Kanaan, cite the source, identify your changes, respect the noncommercial restriction and distribute adaptations under the same licence. The Hexagon paper and the original release keep their respective terms. Lean, Mathlib and third-party material retain their own licences.

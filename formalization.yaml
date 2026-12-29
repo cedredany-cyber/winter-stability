@@ -1,0 +1,142 @@
+version: v0.4
+project:
+  name: Sharp bounds for the angular defect of a pyramid with a prescribed number of sides
+  description: A convex polygon in the plane contains the foot of the apex in its interior. Let
+    h be the height, r the distance from that fixed foot to the boundary, A the area of the polar
+    about the foot and T the angle defect at the apex. Write x = h/r and S = sqrt(1+x^2). At each
+    fixed number n of geometric sides at least three, and each x > 0, the theorem identifies the
+    infimum and supremum of T/(A h^2) as 2/(S(1+S)) and 1/cosh(arsinh(x)/3)^3. Neither endpoint
+    is attained. Each can be approached arbitrarily closely without changing n or x. The input
+    is a finite system of half-planes, possibly redundant. The face formula subtracts the sum
+    of the actual apex angles in the lateral faces from two pi and relates it to a weighted integral
+    over the polar. In a sequence with varying bases the ratio tends to one exactly when h/r tends
+    to zero. If heights tend to zero and diameters are uniformly bounded, then A h^2 - T is O(h^4)
+    exactly when r eventually has a positive lower bound.
+  authors:
+  - Daniel Kanaan
+  responsible_maintainers:
+  - Daniel Kanaan
+  license: CC-BY-NC-SA-4.0
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 52A40
+  - 52A10
+  - 52B10
+sources:
+- title: Sharp bounds for the angular defect of a pyramid with a prescribed number of sides
+  authors:
+  - Daniel Kanaan
+  id: https://hexagonmath.org/2612.11503v1
+  type: paper
+  location: Theorem 1 in §1, Corollary 4 in §8 and formalization guide in §9
+  relationship: formalizes
+  author_endorsement: participated
+  license: HEX NOAI 1.0
+  note: The author directed both the article and the original formalization. The published paper
+    and the original files keep their respective terms.
+related_formalizations:
+- id: https://github.com/cedredany-cyber/winter-stability/releases/tag/v1.0.0
+  relationship: adapts
+  note: Based on the author's own 53-module Lean 4.19.0 companion Kanaan-Winter-Stabilite-Lean-v1.zip
+    with SHA-256 digest 0f346feebf3accd8f97a81575169f6b979df2e3fbf35ec465c6b28956f6c77fc. This
+    port adapts the proof to Lean 4.36.0 and adds a separate statement.
+status:
+  scope: Count sides by the supporting lines meeting the polygon in at least two distinct points.
+    The ratio uses the distance from the prescribed point, which need not maximize the radius
+    of an inscribed disk. The relative criterion holds without a diameter bound. The absolute
+    criterion assumes h tends to zero and a uniform bound on the diameters. The construction of
+    the vertex cycle uses classical choice.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: WinterSharp.face_formula
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: WinterSharp.sharp
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: WinterSharp.approximate
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: WinterSharp.relative
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: WinterSharp.absolute
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: Under Daniel Kanaan's direction, ChatGPT and Codex developed the mathematics,
+      wrote and tested Lean proofs, checked examples and drafted the article. The port uses Lean
+      and Mathlib v4.36.0.
+    prompting_notes: Daniel asked for sharp estimates with n prescribed and a proof going from
+      input half-planes to face angles. He requested error searches and formal verification.
+fidelity:
+  divergences: Area in the formalization uses Lebesgue area in slope coordinates. The differential-geometric
+    interpretation in §3.3, the illustrative computations and the comparisons with other papers
+    remain outside the selected formal claims. No human peer review or priority claim is implied.
+review:
+  status: agent-reviewed
+  notes: AI-assisted internal review of the selected claims and their dependencies. No independent
+    human peer review or Palomar approval is claimed.
+alignment:
+  namespace: WinterSharp
+  statements:
+  - source: Hexagon 2612.11503v1, Half-plane input, apex angles and the integral formula, §§1,
+      3, 9
+    lean: WinterSharp.face_formula
+    module: Solution
+    status: proved_locally
+  - source: Hexagon 2612.11503v1, Theorem 1, sharp strict inequalities and order bounds at fixed
+      n and x
+    lean: WinterSharp.sharp
+    module: Solution
+    status: proved_locally
+  - source: Hexagon 2612.11503v1, Theorem 1, approximation of each endpoint at fixed n and x
+    lean: WinterSharp.approximate
+    module: Solution
+    status: proved_locally
+  - source: Hexagon 2612.11503v1, Corollary 4, convergence of T/(A h^2) to one iff h/r tends to
+      zero
+    lean: WinterSharp.relative
+    module: Solution
+    status: proved_locally
+  - source: Hexagon 2612.11503v1, Corollary 4, fourth-order error iff r is eventually bounded
+      below by a positive constant under the two extra hypotheses
+    lean: WinterSharp.absolute
+    module: Solution
+    status: proved_locally
+acknowledgements: Lean and Mathlib contributors.
