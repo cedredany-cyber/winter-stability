@@ -1,5 +1,9 @@
 # Sharp bounds for the angular defect of a pyramid with a prescribed number of sides
 
+[Hexagon 2612.11503v1](https://hexagonmath.org/2612.11503v1) · [PDF](2612.11503v1.pdf) · [Source ZIP](2612.11503v1.zip) · [BibTeX](2612.11503v1.bib) · [SHA-256](SHA256-HEXAGON.txt)
+
+The PDF and source archive reproduce the public Hexagon files. The [record](https://hexagonmath.org/2612.11503v1) documents AI use, human review and distribution terms (HEX NOAI 1.0). No additional licence is granted for these files. Run `sha256sum -c SHA256-HEXAGON.txt` from this directory to verify both files.
+
 **Daniel Kanaan** · [ORCID 0009-0006-5641-1345](https://orcid.org/0009-0006-5641-1345) · [Français](README.fr.md)
 
 How accurately does the height predict the angular defect at a pyramid’s apex? The apex projects to an interior point of the convex base. Let $h>0$ be the height, $r$ the distance from that point to the boundary, $A$ the area of the polar base with that point as origin and $T$ the full angle $2\pi$ minus the sum of the lateral face angles at the apex. Write $x=h/r$ and $S=\sqrt{1+x^2}$. Then
